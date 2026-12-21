@@ -1,0 +1,21 @@
+{
+  "limits": {
+    "bed_x_mm": 250,
+    "bed_y_mm": 250,
+    "max_z_mm": 250,
+    "materials": [
+      "PETG"
+    ],
+    "nozzle_min_c": 210,
+    "nozzle_max_c": 260,
+    "bed_max_c": 90,
+    "flow_max_mm3_s": 15,
+    "feed_max_mm_min": 30000,
+    "retract_max_mm": 3,
+    "blob_max_mm": 1,
+    "z_min_mm": 0.1,
+    "travel_clear_mm": 0.25,
+    "travel_low_max_mm": 5,
+    "filament_mm": 1.75
+  }
+}
