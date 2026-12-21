@@ -26,8 +26,8 @@ Then, in Claude Code started in that folder:
 ```
 
 That makes the three skills and two subagents available and registers the two hooks. One records which
-ready line you answered when your message carries its code. The other is a seatbelt that denies tool calls
-whose text names the gate's records.
+ready line you answered when your message carries its code. The other denies tool calls whose text names the
+gate's records.
 
 ## Where state lives
 

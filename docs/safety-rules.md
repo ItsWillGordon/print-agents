@@ -3,7 +3,7 @@
 Every row is a rule that lives in code in this repo, with the file that holds it and a test that fails if it stops
 holding. The test suite checks that each file and test named here exists.
 
-## What all of it adds up to
+## What the gate stops and what it doesn't
 
 The gate makes a start need three things in a signed record: a file that passed the scan, a ready line for that exact file, and a message the owner typed that contains that line's code. It does not stop a process running as the same user, including an agent with a shell, from forging those records or running the capture hook itself. It is a seatbelt and an audit trail, not a sandbox. Isolation means running the gate under a different account.
 

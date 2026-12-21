@@ -93,7 +93,7 @@ cannot start.
 
 It matches text. A name assembled at run time (quotes in the middle of a word, a variable, command
 substitution, base64), a script written to disk and then run, a renamed copy of the tool, or an import built
-from pieces passes it. Treat it as a seatbelt.
+from pieces passes it. Do not rely on it against a process that means to get past it.
 
 Isolation that holds means running the gate, its key and the capture step under a different user account or
 on another machine, so the agent's account cannot read the key or write the records. This repo does not set
@@ -101,12 +101,11 @@ that up.
 
 The ready line asks whether the bed is clear. Nothing checks it.
 
-## What could not be verified while writing this
+## What has not been run against Claude Code
 
-There was no network access and no Claude Code CLI on the machine this was written on. Two things follow the
-documentation as I remember it and were not run against the real thing: the hook payload field names
-(`prompt`, `hook_event_name`, `tool_input`, `agent_id`) and the marketplace entry's `"source": "./"`. The
-hook tests feed the scripts payloads of that shape.
+Two things follow the documentation and have not been run against a live install: the hook payload field
+names (`prompt`, `hook_event_name`, `tool_input`, `agent_id`) and the marketplace entry's `"source": "./"`.
+The hook tests feed the scripts payloads of that shape.
 
 ## The printer
 
