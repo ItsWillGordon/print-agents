@@ -1,0 +1,51 @@
+Notes from the build
+====================
+
+Lessons from my private 3D-printing toolkit, taken from its log and review
+notes. They are about that toolkit, not about the code in this repo, which
+was written for publication. Anything about my own setup is left out, and so
+are dates. The printer is an Anycubic Kobra S1.
+
+Items 1 to 8 are from the private project. Item 9 is from reviews of this
+repo before it was published.
+
+1. A slicer app re-sliced a file it was only asked to open, and replaced the
+   job's temperatures with a generic preset's. The print ran colder than its
+   file said. Lesson: check the exact bytes that will be sent, and send those
+   bytes. Never route a checked file back through a tool that can rewrite it.
+
+2. A test print scratched the build plate on its first layer, and I stopped
+   it. The cause was never established. Lesson: move the rules that protect
+   hardware out of instructions and into code that reads the file and refuses.
+
+3. A slicer crashed, printed a crash banner and still exited 0. Some of those
+   runs left corrupt G-code: blocks written twice, lines spliced together.
+   Lesson: an exit code is not evidence. Check the output's structure.
+
+4. The private toolkit's scan was reviewed by someone trying to get a bad
+   file through, several rounds. Each round found files that passed and should not have: a value
+   split across moves, a setting reached by another name, text carried into
+   the G-code through a name. Lesson: an allowlist of what is known, never a
+   list of what someone thought to forbid.
+
+5. A preflight suggested a quick first-layer test as an aside in its output.
+   The agent did not pass it on, and two starts failed. Lesson: what the
+   person must hear goes in the first line of what they are asked.
+
+6. An agent said "first layer going down well" from a picture. A picture
+   can show a fault. It cannot show adhesion. Lesson: say what the
+   evidence shows and stop there.
+
+7. A cheap watcher agent ended its turn early and reported "events handled:
+   none". Lesson: nothing to report and not running have to look different.
+
+8. A review found that one ready line could be answered more than once.
+   Lesson: an approval is for one thing, once, and is spent by the attempt.
+
+9. Reviews of this repo before publication found that a record file an agent
+   can write is no approval, that one "yes" could start two prints when two
+   ready lines were waiting, and that a hook which exits 0 on bad input is no
+   guard. The records became a signed chain, an answer now has to carry its
+   ready line's code, and the guard blocks when it cannot judge. The claims
+   were narrowed too: an agent with a shell and the same user account can
+   still forge all of it.
