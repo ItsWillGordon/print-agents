@@ -1,0 +1,14 @@
+{
+  "name": "print-agents",
+  "owner": {
+    "name": "William Gordon",
+    "url": "https://github.com/ItsWillGordon"
+  },
+  "plugins": [
+    {
+      "name": "print-agents",
+      "source": "./",
+      "description": "Print skills, subagents, the printgate start gate and its two hooks. Simulated printer only."
+    }
+  ]
+}

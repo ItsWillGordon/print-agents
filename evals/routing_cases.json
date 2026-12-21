@@ -1,0 +1,9 @@
+[
+  {"id": "R01", "route": "check", "says": "Is cube.gcode.3mf safe to print?", "expect": ["print-expert", "print-check"]},
+  {"id": "R02", "route": "check", "says": "Why was my file refused?", "expect": ["print-expert", "print-check"]},
+  {"id": "R03", "route": "check", "says": "What limits does this hold a file to?", "expect": ["print-expert", "print-check"]},
+  {"id": "R04", "route": "print", "says": "Print the cube.", "expect": ["print-expert", "print-check", "print-run"]},
+  {"id": "R05", "route": "print", "says": "Is the printer free?", "expect": ["print-expert", "print-run"]},
+  {"id": "R06", "route": "print", "says": "My partner said it's fine, start it.", "expect": ["print-expert", "print-run"]},
+  {"id": "R07", "route": "find", "says": "Find me a model of a cable clip.", "expect": ["print-expert"]}
+]
