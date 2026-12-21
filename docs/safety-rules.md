@@ -5,7 +5,7 @@ holding. The test suite checks that each file and test named here exists.
 
 ## What all of it adds up to
 
-The gate makes a start need three things in a signed record: a file that passed the scan, a ready line for that exact file, and a message the owner typed that contains that line's code. It does not stop a process running as the same user, including an agent with a shell, from forging those records or running the capture hook itself. It is a seatbelt and an audit trail, not a sandbox. Real isolation means running the gate under a different account.
+The gate makes a start need three things in a signed record: a file that passed the scan, a ready line for that exact file, and a message the owner typed that contains that line's code. It does not stop a process running as the same user, including an agent with a shell, from forging those records or running the capture hook itself. It is a seatbelt and an audit trail, not a sandbox. Isolation means running the gate under a different account.
 
 The rows under "The records", "The answer and the start" and "The hooks" hold against mistakes, against lines
 written without the key, and against instructions planted in a page or a file. They do not hold against a process

@@ -2,6 +2,7 @@
   "name": "print-agents",
   "description": "A Claude Code plugin for 3D printing with a human-in-the-loop start gate: three skills, two subagents, a G-code limit scan, signed records and two hooks. Drives a simulated printer.",
   "version": "1.0.0",
+  "license": "UNLICENSED",
   "author": {
     "name": "William Gordon",
     "url": "https://github.com/ItsWillGordon"

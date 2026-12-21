@@ -2,7 +2,7 @@
 
 ## What you need
 
-- Python 3.9 or newer. Standard library only; nothing to install. I ran it on 3.9 and 3.13; CI adds 3.10
+- Python 3.9 or newer. Standard library only; nothing to install. The suite passes on 3.9 and 3.13; CI adds 3.10
   and the newest release.
 - macOS or Linux (the records use POSIX file locks and permissions).
 - Claude Code, if you want the skills, subagents and hooks. The tool and its tests run without it.

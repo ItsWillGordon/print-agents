@@ -4,7 +4,7 @@ A Claude Code plugin, built around an Anycubic Kobra S1, where an agent can ask 
 
 This is a small public reimplementation of the start gate from my private 3D-printing toolkit, written for publication. It is not the code that runs my printer.
 
-The gate makes a start need three things in a signed record: a file that passed the scan, a ready line for that exact file, and a message the owner typed that contains that line's code. It does not stop a process running as the same user, including an agent with a shell, from forging those records or running the capture hook itself. It is a seatbelt and an audit trail, not a sandbox. Real isolation means running the gate under a different account.
+The gate makes a start need three things in a signed record: a file that passed the scan, a ready line for that exact file, and a message the owner typed that contains that line's code. It does not stop a process running as the same user, including an agent with a shell, from forging those records or running the capture hook itself. It is a seatbelt and an audit trail, not a sandbox. Isolation means running the gate under a different account.
 
 ![A Claude Code agent asks to print, a start gate checks the file and waits for a human in the loop to answer with a code, then a simulated Anycubic Kobra S1 starts](docs/img/hero.svg)
 
@@ -64,7 +64,7 @@ $ tools/printgate start examples/cube.gcode.3mf --answers PF-2
 
 I wanted to say "print it" and have an agent do the rest on my Kobra S1. With my private toolkit a test print once scratched the build plate, and I never found the cause. After that the rules that protect the machine moved out of the agent's instructions and into code that reads the file and refuses.
 
-Printing is one case of something agents need elsewhere. An agent proposes an action, code checks it, and a person approves that one action a single time. Sending an email, publishing a page and spending money have the same shape.
+Printing is one case of something agents need elsewhere. An agent proposes an action, code checks it, and a person approves that one action a single time. Sending an email, publishing a page and spending money all need it.
 
 ## How it works: Claude Code skills, subagents and a guard hook
 
@@ -87,7 +87,7 @@ Every rule with its file and test: [docs/safety-rules.md](docs/safety-rules.md).
 
 ## What is published and what is not
 
-This repo is a snapshot. The private toolkit is larger and stays private, and so does its history.
+This repo was written for publication in December 2026. The private toolkit is larger and stays private.
 
 - The printer is a simulation. The scan reads a small G-code dialect and a three-entry package, and refuses a full slicer profile's output for what it does not know.
 - Only the build volume is a maker's number, and I did not verify it here. Every other limit is an example default, marked as such by `tools/printgate limits`. Set your own.
@@ -119,7 +119,7 @@ These are from reviews of this repo before it was published. Lessons from the pr
 python3 -m unittest discover -s tools/tests
 ```
 
-No network and no device. The suite covers the scan one changed line at a time, hostile packages, the record chain, the gate against the simulated printer, both hooks run the way Claude Code runs them, and the plugin's own shape. I ran it on Python 3.9 and 3.13. GitHub runs it on every push to `main`.
+No network and no device. The suite covers the scan one changed line at a time, hostile packages, the record chain, the gate against the simulated printer, both hooks run the way Claude Code runs them, and the plugin's own shape. The suite passes on Python 3.9 and 3.13. GitHub runs it on every push to `main`.
 
 ## AI agent guardrails: what they do and don't cover
 
@@ -130,7 +130,7 @@ No network and no device. The suite covers the scan one changed line at a time, 
 - **The guard hook matches text.** A name built at run time or a script written to disk first passes it.
 - Nothing checks that the bed is clear or that the part will print well.
 - Not verified, for lack of network access and the Claude Code CLI while writing: the hook payload field names and the marketplace `source` value.
-- Not affiliated with Anycubic or Anthropic.
+- Not affiliated with Anycubic or Anthropic. Their names are their trademarks.
 
 ## How I built this
 
